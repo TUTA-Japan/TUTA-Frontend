@@ -1639,7 +1639,6 @@ Trong mỗi 2 viên dùng hằng ngày:
       "Viên Uống Giảm Mụn, Nhiệt Miệng & Phục Hồi Da Eisai Chocola BB Plus Nhật Bản (60 viên)",
     brand: "Eisai",
     category: "Thuốc",
-    availability: "in-stock",
     referencePriceVnd: 390000,
     specification: "Lọ 60 viên",
     images: [
