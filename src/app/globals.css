@@ -230,6 +230,95 @@ body {
   }
 }
 
+.garland-ornament,
+.garland-swing {
+  transform-origin: top center;
+}
+
+.garland-sparkle {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Drop in, then keep swaying out of step with the neighbours. */
+  .garland-ornament {
+    --in-delay: calc(var(--i, 0) * 90ms + 300ms);
+    animation:
+      ornament-in 1400ms cubic-bezier(0.3, 0.7, 0.3, 1) var(--in-delay) both,
+      ornament-sway calc(3200ms + var(--i, 0) * 370ms) ease-in-out
+        calc(var(--in-delay) + 1400ms) infinite;
+  }
+
+  .garland-swing.is-swinging {
+    animation: ornament-swing 1300ms ease-out;
+  }
+
+  .garland-sparkle {
+    animation: ornament-sparkle 5200ms ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 1300ms + 2400ms);
+  }
+}
+
+@keyframes ornament-sway {
+  25% {
+    transform: rotate(3deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes ornament-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  14% {
+    opacity: 0;
+    transform: scale(0.2) rotate(90deg);
+  }
+}
+
+@keyframes ornament-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) rotate(14deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) rotate(-9deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes ornament-swing {
+  20% {
+    transform: rotate(12deg);
+  }
+  45% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+  88% {
+    transform: rotate(-1.5deg);
+  }
+}
+
 @keyframes reveal-rise {
   from {
     opacity: 0;
